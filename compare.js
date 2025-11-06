@@ -831,19 +831,38 @@ function generateQRCode() {
     if (!vehicle) return;
     
     // Create QR code content (UPI payment string)
-    const upiString = `upi://pay?pa=autoprice@paytm&pn=AutoPrice%20Compass&am=${vehicle.price}&cu=INR&tn=Purchase%20${encodeURIComponent(vehicle.brand)}%20${encodeURIComponent(vehicle.name)}`;
+    const upiString = `upi://pay?pa=8789019185@pthdfc&pn=AutoPrice%20Compass&am=${vehicle.price}&cu=INR&tn=Purchase%20${encodeURIComponent(vehicle.brand)}%20${encodeURIComponent(vehicle.name)}`;
     
-    // For demo purposes, create a styled QR placeholder
-    // In production, you would use a QR code library like qrious or qrcode.js
+    // Display real Paytm QR code with timer
     qrContainer.innerHTML = `
-        <div class="qr-placeholder" onclick="simulateQRPayment()">
-            <i class="fas fa-qrcode"></i>
+        <div class="qr-code-container">
+            <div class="payment-timer" id="paymentTimer">
+                <div class="timer-display">
+                    <i class="fas fa-clock"></i>
+                    <span id="timerText">05:00</span>
+                </div>
+                <div class="timer-message">Complete payment within</div>
+            </div>
+            <div class="qr-code-image" onclick="simulateQRPayment()">
+                <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAfAAAAHwCAYAAABJmFZ1AAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAAKywAACssBDQ" 
+                     alt="Paytm QR Code" class="paytm-qr" />
+                <div class="qr-overlay">
+                    <div class="scan-animation"></div>
+                    <p>Scan with any UPI app</p>
+                </div>
+            </div>
+            <div class="payment-details">
+                <div class="upi-id">
+                    <i class="fas fa-copy" onclick="copyUPIId()"></i>
+                    <span>8789019185@pthdfc</span>
+                </div>
+                <div class="amount-display">${formatCurrency(vehicle.price)}</div>
+            </div>
         </div>
-        <p style="margin-top: 12px; font-size: 12px; color: var(--text-secondary);">
-            Click QR code to simulate payment<br>
-            Amount: ${formatCurrency(vehicle.price)}
-        </p>
     `;
+    
+    // Start the payment timer
+    startPaymentTimer();
 }
 
 function setupPaymentHandlers() {
