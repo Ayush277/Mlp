@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoPrice Compass - Compare Vehicles</title>
+    <link rel="stylesheet" href="compare.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-brand">
+                <div class="logo">
+                    <i class="fas fa-compass"></i>
+                </div>
+                <h1>AutoPrice Compass</h1>
+            </div>
+            <nav class="nav-menu">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="compare.html" class="nav-link active">Compare</a>
+                <a href="#" class="nav-link">Favorites</a>
+                <a href="#" class="nav-link">Profile</a>
+            </nav>
+            <div class="user-menu">
+                <div class="user-info">
+                    <span class="user-name">Welcome, User</span>
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+                <button class="logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Page Header -->
+            <section class="page-header">
+                <h1>Compare Vehicles</h1>
+                <p>Select two vehicles to compare their specifications, price, and mileage</p>
+            </section>
+
+            <!-- Vehicle Selection Section -->
+            <section class="selection-section">
+                <div class="selection-grid">
+                    <!-- Vehicle 1 Selection -->
+                    <div class="vehicle-selector">
+                        <div class="selector-header">
+                            <h3><i class="fas fa-car"></i> Select First Vehicle</h3>
+                        </div>
+                        <div class="selector-content">
+                            <div class="filter-group">
+                                <label>Vehicle Type</label>
+                                <select id="vehicleType1">
+                                    <option value="all">All Types</option>
+                                    <option value="car">Cars</option>
+                                    <option value="bike">Bikes</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label>Price Range</label>
+                                <select id="priceRange1">
+                                    <option value="all">All Prices</option>
+                                    <option value="0-100000">Under ₹1 Lakh</option>
+                                    <option value="100000-500000">₹1L - ₹5L</option>
+                                    <option value="500000-1000000">₹5L - ₹10L</option>
+                                    <option value="1000000-2000000">₹10L - ₹20L</option>
+                                    <option value="2000000-5000000">Above ₹20L</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label>Mileage Range</label>
+                                <select id="mileageRange1">
+                                    <option value="all">All Mileage</option>
+                                    <option value="0-20">Under 20 km/l</option>
+                                    <option value="20-30">20-30 km/l</option>
+                                    <option value="30-40">30-40 km/l</option>
+                                    <option value="40-50">Above 40 km/l</option>
+                                </select>
+                            </div>
+                            <div class="vehicle-dropdown">
+                                <label>Choose Vehicle</label>
+                                <select id="vehicle1Select">
+                                    <option value="">Select a vehicle...</option>
+                                </select>
+                            </div>
+                            <div class="selected-vehicle" id="selectedVehicle1">
+                                <div class="placeholder">
+                                    <i class="fas fa-plus-circle"></i>
+                                    <p>No vehicle selected</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- VS Divider -->
+                    <div class="vs-divider">
+                        <div class="vs-circle">
+                            <span>VS</span>
+                        </div>
+                    </div>
+
+                    <!-- Vehicle 2 Selection -->
+                    <div class="vehicle-selector">
+                        <div class="selector-header">
+                            <h3><i class="fas fa-motorcycle"></i> Select Second Vehicle</h3>
+                        </div>
+                        <div class="selector-content">
+                            <div class="filter-group">
+                                <label>Vehicle Type</label>
+                                <select id="vehicleType2">
+                                    <option value="all">All Types</option>
+                                    <option value="car">Cars</option>
+                                    <option value="bike">Bikes</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label>Price Range</label>
+                                <select id="priceRange2">
+                                    <option value="all">All Prices</option>
+                                    <option value="0-100000">Under ₹1 Lakh</option>
+                                    <option value="100000-500000">₹1L - ₹5L</option>
+                                    <option value="500000-1000000">₹5L - ₹10L</option>
+                                    <option value="1000000-2000000">₹10L - ₹20L</option>
+                                    <option value="2000000-5000000">Above ₹20L</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label>Mileage Range</label>
+                                <select id="mileageRange2">
+                                    <option value="all">All Mileage</option>
+                                    <option value="0-20">Under 20 km/l</option>
+                                    <option value="20-30">20-30 km/l</option>
+                                    <option value="30-40">30-40 km/l</option>
+                                    <option value="40-50">Above 40 km/l</option>
+                                </select>
+                            </div>
+                            <div class="vehicle-dropdown">
+                                <label>Choose Vehicle</label>
+                                <select id="vehicle2Select">
+                                    <option value="">Select a vehicle...</option>
+                                </select>
+                            </div>
+                            <div class="selected-vehicle" id="selectedVehicle2">
+                                <div class="placeholder">
+                                    <i class="fas fa-plus-circle"></i>
+                                    <p>No vehicle selected</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Compare Button -->
+                <div class="compare-section">
+                    <button class="compare-btn" id="compareBtn" disabled>
+                        <i class="fas fa-balance-scale"></i>
+                        Compare Vehicles
+                    </button>
+                </div>
+            </section>
+
+            <!-- Comparison Result Section -->
+            <section class="comparison-section" id="comparisonSection" style="display: none;">
+                <div class="comparison-header">
+                    <h2>Comparison Results</h2>
+                    <div class="comparison-controls">
+                        <button class="btn-secondary" id="resetComparison">
+                            <i class="fas fa-redo"></i>
+                            Reset Comparison
+                        </button>
+                    </div>
+                </div>
+
+                <div class="comparison-grid">
+                    <!-- Vehicle 1 Details -->
+                    <div class="comparison-card" id="comparisonCard1">
+                        <!-- Dynamic content will be inserted here -->
+                    </div>
+
+                    <!-- Comparison Stats -->
+                    <div class="comparison-stats">
+                        <div class="winner-badge" id="winnerBadge">
+                            <i class="fas fa-trophy"></i>
+                            <span>Best Overall</span>
+                        </div>
+                        <div class="stats-comparison">
+                            <div class="stat-comparison">
+                                <div class="stat-header">
+                                    <i class="fas fa-rupee-sign"></i>
+                                    <span>Price Comparison</span>
+                                </div>
+                                <div class="stat-bars">
+                                    <div class="stat-bar">
+                                        <span class="stat-label">Vehicle 1</span>
+                                        <div class="progress-bar">
+                                            <div class="progress" id="priceProgress1"></div>
+                                        </div>
+                                        <span class="stat-value" id="priceValue1"></span>
+                                    </div>
+                                    <div class="stat-bar">
+                                        <span class="stat-label">Vehicle 2</span>
+                                        <div class="progress-bar">
+                                            <div class="progress" id="priceProgress2"></div>
+                                        </div>
+                                        <span class="stat-value" id="priceValue2"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-comparison">
+                                <div class="stat-header">
+                                    <i class="fas fa-gas-pump"></i>
+                                    <span>Mileage Comparison</span>
+                                </div>
+                                <div class="stat-bars">
+                                    <div class="stat-bar">
+                                        <span class="stat-label">Vehicle 1</span>
+                                        <div class="progress-bar">
+                                            <div class="progress" id="mileageProgress1"></div>
+                                        </div>
+                                        <span class="stat-value" id="mileageValue1"></span>
+                                    </div>
+                                    <div class="stat-bar">
+                                        <span class="stat-label">Vehicle 2</span>
+                                        <div class="progress-bar">
+                                            <div class="progress" id="mileageProgress2"></div>
+                                        </div>
+                                        <span class="stat-value" id="mileageValue2"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Vehicle 2 Details -->
+                    <div class="comparison-card" id="comparisonCard2">
+                        <!-- Dynamic content will be inserted here -->
+                    </div>
+                </div>
+
+                <!-- Recommendation Section -->
+                <div class="recommendation-section">
+                    <div class="recommendation-card" id="recommendationCard">
+                        <!-- Dynamic recommendation will be inserted here -->
+                    </div>
+                </div>
+
+                <!-- Buy Action Section -->
+                <div class="buy-section">
+                    <div class="buy-options">
+                        <button class="buy-btn" id="buyVehicle1" style="display: none;">
+                            <i class="fas fa-shopping-cart"></i>
+                            Buy Vehicle 1
+                        </button>
+                        <button class="buy-btn recommended" id="buyRecommended" style="display: none;">
+                            <i class="fas fa-star"></i>
+                            Buy Recommended
+                        </button>
+                        <button class="buy-btn" id="buyVehicle2" style="display: none;">
+                            <i class="fas fa-shopping-cart"></i>
+                            Buy Vehicle 2
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Payment Modal -->
+    <div class="modal-overlay" id="paymentModal">
+        <div class="modal payment-modal">
+            <div class="modal-header">
+                <h3 id="paymentModalTitle">Complete Your Purchase</h3>
+                <button class="modal-close" id="closePaymentModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body payment-modal-body">
+                <!-- Vehicle Summary -->
+                <div class="purchase-summary" id="purchaseSummary">
+                    <!-- Vehicle details will be loaded here -->
+                </div>
+
+                <!-- Payment Methods -->
+                <div class="payment-methods">
+                    <h4><i class="fas fa-credit-card"></i> Choose Payment Method</h4>
+                    <div class="payment-options">
+                        <div class="payment-option active" data-method="qr">
+                            <i class="fas fa-qrcode"></i>
+                            <span>QR Code Payment</span>
+                            <div class="payment-desc">Scan & Pay instantly</div>
+                        </div>
+                        <div class="payment-option" data-method="upi">
+                            <i class="fas fa-mobile-alt"></i>
+                            <span>UPI Payment</span>
+                            <div class="payment-desc">PhonePe, GPay, Paytm</div>
+                        </div>
+                        <div class="payment-option" data-method="card">
+                            <i class="fas fa-credit-card"></i>
+                            <span>Card Payment</span>
+                            <div class="payment-desc">Credit/Debit Cards</div>
+                        </div>
+                        <div class="payment-option" data-method="netbanking">
+                            <i class="fas fa-university"></i>
+                            <span>Net Banking</span>
+                            <div class="payment-desc">All major banks</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Content -->
+                <div class="payment-content">
+                    <!-- QR Code Payment -->
+                    <div class="payment-section active" id="qrPayment">
+                        <div class="qr-container">
+                            <div class="qr-header">
+                                <h4>Scan QR Code to Pay</h4>
+                                <p>Use any UPI app to scan and pay</p>
+                            </div>
+                            <div class="qr-code" id="qrCode">
+                                <!-- QR code will be generated here -->
+                            </div>
+                            <div class="qr-footer">
+                                <div class="payment-apps">
+                                    <img src="https://logoeps.com/wp-content/uploads/2013/03/paytm-vector-logo.png" alt="Paytm" class="app-logo">
+                                    <img src="https://logoeps.com/wp-content/uploads/2014/05/google-pay-vector-logo.png" alt="Google Pay" class="app-logo">
+                                    <img src="https://logoeps.com/wp-content/uploads/2013/12/phonepe-vector-logo.png" alt="PhonePe" class="app-logo">
+                                </div>
+                                <p>Or enter UPI ID manually</p>
+                                <div class="upi-manual">
+                                    <input type="text" placeholder="Enter UPI ID" id="upiId">
+                                    <button class="btn-secondary" id="payWithUPI">Pay Now</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- UPI Payment -->
+                    <div class="payment-section" id="upiPayment">
+                        <div class="upi-container">
+                            <h4>UPI Payment</h4>
+                            <div class="upi-form">
+                                <div class="form-group">
+                                    <label>UPI ID</label>
+                                    <input type="text" placeholder="yourname@paytm" id="upiIdInput">
+                                </div>
+                                <div class="form-group">
+                                    <label>Amount</label>
+                                    <input type="text" id="upiAmount" readonly>
+                                </div>
+                                <button class="pay-btn" id="upiPayBtn">
+                                    <i class="fas fa-mobile-alt"></i>
+                                    Pay with UPI
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Payment -->
+                    <div class="payment-section" id="cardPayment">
+                        <div class="card-container">
+                            <h4>Card Payment</h4>
+                            <div class="card-form">
+                                <div class="form-group">
+                                    <label>Card Number</label>
+                                    <input type="text" placeholder="1234 5678 9012 3456" id="cardNumber" maxlength="19">
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Expiry Date</label>
+                                        <input type="text" placeholder="MM/YY" id="expiryDate" maxlength="5">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>CVV</label>
+                                        <input type="text" placeholder="123" id="cvv" maxlength="3">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Cardholder Name</label>
+                                    <input type="text" placeholder="John Doe" id="cardholderName">
+                                </div>
+                                <button class="pay-btn" id="cardPayBtn">
+                                    <i class="fas fa-credit-card"></i>
+                                    Pay Securely
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Net Banking -->
+                    <div class="payment-section" id="netbankingPayment">
+                        <div class="netbanking-container">
+                            <h4>Net Banking</h4>
+                            <div class="bank-selection">
+                                <select id="bankSelect">
+                                    <option value="">Select Your Bank</option>
+                                    <option value="sbi">State Bank of India</option>
+                                    <option value="hdfc">HDFC Bank</option>
+                                    <option value="icici">ICICI Bank</option>
+                                    <option value="axis">Axis Bank</option>
+                                    <option value="pnb">Punjab National Bank</option>
+                                    <option value="bob">Bank of Baroda</option>
+                                </select>
+                                <button class="pay-btn" id="netbankingPayBtn">
+                                    <i class="fas fa-university"></i>
+                                    Proceed to Bank
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Processing -->
+                <div class="payment-processing" id="paymentProcessing" style="display: none;">
+                    <div class="processing-animation">
+                        <div class="processing-spinner"></div>
+                        <h4>Processing Payment...</h4>
+                        <p>Please do not refresh or close this window</p>
+                    </div>
+                </div>
+
+                <!-- Payment Success -->
+                <div class="payment-success" id="paymentSuccess" style="display: none;">
+                    <div class="success-animation">
+                        <div class="success-checkmark">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h4>Payment Successful!</h4>
+                        <p>Your order has been confirmed</p>
+                        <div class="order-details" id="orderDetails">
+                            <!-- Order details will be shown here -->
+                        </div>
+                        <div class="success-actions">
+                            <button class="btn-primary" id="downloadReceipt">
+                                <i class="fas fa-download"></i>
+                                Download Receipt
+                            </button>
+                            <button class="btn-secondary" id="backToDashboard">
+                                <i class="fas fa-home"></i>
+                                Back to Dashboard
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <div class="notification-content">
+            <i class="fas fa-check-circle"></i>
+            <span id="notificationMessage"></span>
+        </div>
+    </div>
+
+    <script src="compare.js"></script>
+</body>
+</html>
